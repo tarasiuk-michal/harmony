@@ -1,0 +1,4 @@
+http://harmony.drone {
+    reverse_proxy harmony:3000
+}
+
