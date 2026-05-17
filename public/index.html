@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harmony</title>
+<meta name="description" content="Drone harmony synthesizer">
+<meta name="theme-color" content="#070910">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="topbar">
+  <h1>HARMONY</h1>
+  <button class="tb-btn on" id="btn-play">■ STOP</button>
+  <span class="lbl">WAVE</span>
+  <select id="wave">
+    <option value="sine">SINE</option><option value="triangle">TRI</option>
+    <option value="sawtooth">SAW</option><option value="square">SQR</option>
+  </select>
+  <span class="lbl">VOL</span>
+  <input type="range" id="vol" min="0" max="100" value="55" style="width:70px">
+  <span class="lbl">LOOP</span>
+  <input type="number" id="loop-len" min="1" max="64" value="8">
+  <span class="lbl">BEATS &nbsp; TEMPO</span>
+  <input type="number" id="tempo" min="20" max="240" value="60">
+  <span class="lbl">BPM</span>
+  <div class="sep"></div>
+  <span id="chord-lbl"></span>
+  <button class="tb-btn" id="btn-reset">RESET</button>
+</div>
+
+<div id="main">
+  <div id="canvas-wrap">
+    <canvas id="c"></canvas>
+    <div id="voice-overlay"></div>
+  </div>
+  <div id="seq-panel">
+    <div id="seq-header">
+      <h2>LOOP SEQUENCER</h2>
+      <span class="lbl" id="beat-counter">BEAT 1</span>
+    </div>
+    <div id="loop-bar">
+      <span class="lbl">►</span>
+      <div id="loop-progress"><div id="loop-fill"></div></div>
+      <span class="lbl" id="loop-time">8.0s</span>
+    </div>
+    <div id="seq-rows"></div>
+  </div>
+</div>
+
+<div id="ev-editor">
+  <h3>PITCH EVENT</h3>
+  <div class="ee-row">
+    <button class="ee-btn" id="ee-o-dn">−8</button>
+    <button class="ee-btn" id="ee-s-dn">▼</button>
+    <span class="ee-note" id="ee-note">C4</span>
+    <button class="ee-btn" id="ee-s-up">▲</button>
+    <button class="ee-btn" id="ee-o-up">+8</button>
+  </div>
+  <div class="ee-row">
+    <span class="ee-lbl">DURATION</span>
+    <select id="ee-dur" style="flex:1;font-size:9px">
+      <option value="0.25">¼ beat</option><option value="0.5">½ beat</option>
+      <option value="1" selected>1 beat</option><option value="2">2 beats</option>
+      <option value="4">4 beats</option><option value="8">8 beats</option>
+    </select>
+  </div>
+  <div class="ee-del" id="ee-del">✕ REMOVE EVENT</div>
+  <div class="ee-close" id="ee-close">CLOSE ×</div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

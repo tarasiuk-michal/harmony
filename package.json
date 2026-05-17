@@ -1,0 +1,16 @@
+{
+  "name": "harmony",
+  "version": "1.0.0",
+  "description": "Browser-based drone harmony synthesizer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["music", "synth", "drone", "harmony"],
+  "author": "Michał",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
